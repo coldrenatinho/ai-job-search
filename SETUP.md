@@ -4,6 +4,35 @@ Step-by-step instructions for getting the AI Job Search framework running.
 
 ## 1. Prerequisites
 
+### Codex
+
+Codex reads [`AGENTS.md`](AGENTS.md) automatically when started in this
+repository. Use natural-language requests such as "configure meu perfil",
+"busque vagas", "ranqueie estas vagas", or "prepare minha candidatura". The
+Codex loads the workflow skills from `.agents/skills/`; their detailed
+procedures remain linked to the canonical specifications in `.claude/`.
+
+Examples inside Codex: `$job-setup`, `$job-scraper`,
+`$job-application-assistant`, `$job-interview`, and `$job-upskill`. The
+Claude Code forms `/setup`, `/scrape`, and `/apply` are not Codex commands.
+
+Recommended first session in Codex:
+
+```bash
+cd ai-job-search
+codex
+```
+
+Then run:
+
+```text
+$job-setup Configure meu perfil usando os documentos disponíveis.
+```
+
+After setup, use `$job-scraper` to search, `$job-rank` to shortlist, and
+`$job-application-assistant` with a job URL or pasted posting. See
+[`CODEX.md`](CODEX.md) for the complete mapping.
+
 ### Claude Code
 
 Install Claude Code (Anthropic's CLI for Claude):
@@ -183,9 +212,9 @@ done
 
 For `linkedin-search` and `freehire-search` the install is optional: both have zero runtime dependencies and run with plain `bun`; `bun install` only pulls TypeScript dev types.
 
-If you're outside Denmark, you can generate an equivalent search skill for your local job board with `/add-portal` — it scaffolds the same CLI structure for any public portal and test-runs a live query before registering. See the "Job search tools" section in the README.
+If you're outside Denmark, you can generate an equivalent search skill for your local job board with `/add-portal` in Claude Code or `$job-add-portal` in Codex — it scaffolds the same CLI structure for any public portal and test-runs a live query before registering. See the "Job search tools" section in the README.
 
-## 4. Run the setup interview
+## 4. Run the setup interview in Claude Code
 
 Start Claude Code in the repository:
 
@@ -245,7 +274,7 @@ If you have salary data (from a union, salary survey, Glassdoor, or personal res
 
 This creates `salary_data.json` which the `/apply` workflow uses for salary benchmarking. If you skip this step, salary lookup is simply omitted.
 
-## 6. Test the workflow
+## 6. Test the workflow in Claude Code
 
 Find a job posting you're interested in, then:
 

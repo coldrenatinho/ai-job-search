@@ -1,4 +1,5 @@
 # CI for the framework itself: LaTeX smoke compiles, skill/command lint,
+# Codex compatibility checks,
 # CLI typechecks, and (upstream only) placeholder integrity.
 #
 # Fork-friendly by design: forks personalize CLAUDE.md, the skill files, and
@@ -47,6 +48,7 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python tools/lint_skills.py
+      - run: python tools/check_codex_compatibility.py
       - name: Framework version guard (upstream template only)
         if: github.repository == 'MadsLorentzen/ai-job-search'
         run: python tools/check_framework_version.py

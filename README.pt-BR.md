@@ -6,15 +6,18 @@
 
 > 🌐 **English version:** [README.md](README.md)
 
-Um framework de candidatura a vagas movido a IA, construído sobre o [Claude Code](https://claude.com/claude-code). Faça um fork, preencha seu perfil, e deixe o Claude avaliar vagas, adaptar seu currículo, escrever cartas de apresentação e te preparar para entrevistas.
+Um framework de candidatura a vagas movido a IA, compatível com [Claude Code](https://claude.com/claude-code) e Codex. Faça um fork, preencha seu perfil, e deixe o agente avaliar vagas, adaptar seu currículo, escrever cartas de apresentação e te preparar para entrevistas.
 
 Este fork adapta o projeto original de [Mads Lorentzen](https://github.com/MadsLorentzen/ai-job-search) (feito para o mercado dinamarquês) ao **mercado brasileiro**, adicionando integrações com **Gupy** e **Vagas.com** e ajustando o fluxo para gerar currículos e cartas no idioma da vaga.
 
-> Nota: este é um projeto open source independente, sem afiliação com a Anthropic. Claude Code é citado apenas como a ferramenta que o fluxo utiliza.
+> Nota: este é um projeto open source independente, sem afiliação com a Anthropic ou a OpenAI. Claude Code e Codex são citados apenas para descrever as ferramentas compatíveis.
 
 ## O que é isto
 
-Um fluxo de trabalho estruturado que transforma o Claude Code em um assistente completo de candidatura a vagas. O núcleo (montagem de perfil, avaliação de compatibilidade e o pipeline redator-revisor) é **independente de país e idioma** — funciona em português naturalmente.
+Um fluxo de trabalho estruturado que transforma o Claude Code ou Codex em um assistente completo de candidatura a vagas. O núcleo (montagem de perfil, avaliação de compatibilidade e o pipeline redator-revisor) é **independente de país e idioma** — funciona em português naturalmente.
+
+O diagrama abaixo usa os nomes de comandos do Claude Code. No Codex, use os
+skills equivalentes com `$`, listados em [Usando com Codex](#usando-com-codex).
 
 ```
 /setup          /scrape              /apply <url>
@@ -42,13 +45,45 @@ pronto          com nota de fit      (LaTeX, sob medida)
 
 ## Pré-requisitos
 
-- [Claude Code](https://claude.com/claude-code) (CLI da Anthropic — requer assinatura ou API key)
+- [Claude Code](https://claude.com/claude-code) (CLI da Anthropic — requer assinatura ou API key) ou Codex. No Codex, comece por [`AGENTS.md`](AGENTS.md); os skills de workflow e de portais em `.agents/skills/` são descobertos automaticamente, enquanto os procedimentos detalhados permanecem canônicos em `.claude/`.
 - Python 3.10+
 - [Bun](https://bun.sh) (para as ferramentas de busca de vagas)
 - Distribuição LaTeX com `lualatex` e `xelatex`: [MiKTeX](https://miktex.org/) (Windows), [TeX Live](https://tug.org/texlive/) (Linux), [MacTeX](https://tug.org/mactex/) (macOS) ou [TinyTeX](https://yihui.org/tinytex/). O CV compila com `lualatex`; a carta com `xelatex` (o `cover.cls` exige `fontspec`). Instalação mínima? Veja os pacotes extras em [SETUP.md](SETUP.md#minimal-tex-install-tinytexbasictex).
 - Opcional: `pdftotext` do [poppler](https://poppler.freedesktop.org/) (Windows: `choco install poppler`; Ubuntu/Debian: `apt install poppler-utils`; macOS: `brew install poppler`) — usado na verificação de ATS do CV compilado. Se faltar, a checagem degrada graciosamente para revisão visual.
 
-## Começando
+## Usando com Codex
+
+O Codex lê [`AGENTS.md`](AGENTS.md) automaticamente ao abrir o repositório.
+Inicie-o na raiz do projeto:
+
+```bash
+cd ai-job-search
+codex
+```
+
+No Codex, use os skills nativos abaixo ou descreva a intenção em linguagem
+natural. Os nomes com `$` são skills do Codex; os nomes com `/` usados mais
+abaixo são comandos do Claude Code.
+
+| Skill do Codex | Função |
+|---------------|--------|
+| `$job-setup` | Configurar ou atualizar o perfil |
+| `$job-scraper` | Buscar e remover duplicatas de vagas |
+| `$job-rank` | Ranquear vagas encontradas |
+| `$job-application-assistant` | Avaliar uma vaga e preparar candidatura |
+| `$job-interview` | Preparar entrevista |
+| `$job-outcome` | Registrar resultado ou follow-up |
+| `$job-upskill` | Analisar lacunas e montar plano de estudos |
+
+Exemplo:
+
+```text
+$job-setup Configure meu perfil usando os documentos disponíveis.
+```
+
+Veja [`CODEX.md`](CODEX.md) para o guia completo do fluxo no Codex.
+
+## Começando com Claude Code
 
 ### 1. Fork e clone
 
@@ -204,7 +239,11 @@ ai-job-search/
 │       ├── job-application-assistant/ # Perfil, avaliação de fit, templates, entrevista
 │       ├── job-scraper/               # Orquestração da busca de vagas
 │       └── upskill/                   # Análise de lacunas de habilidades
-├── .agents/skills/
+├── .agents/skills/                 # Skills nativos do Codex e dos portais
+│   ├── job-setup/                  # $job-setup: configuração do perfil
+│   ├── job-application-assistant/  # $job-application-assistant: candidatura
+│   ├── job-scraper/                # $job-scraper: busca de vagas
+│   └── job-*/                      # Outros workflows do Codex
 │   ├── gupy-search/                   # Gupy (Brasil) 🇧🇷
 │   ├── vagas-com-search/              # Vagas.com (Brasil) 🇧🇷
 │   ├── linkedin-search/               # LinkedIn (qualquer país)
@@ -233,7 +272,7 @@ Mantém um fork adaptado a outro mercado? Registre na thread de [Community forks
 
 - [Mads Lorentzen](https://github.com/MadsLorentzen) — autor do framework original
 - [Mikkel Krogholm](https://github.com/mikkelkrogsholm) — skills de CLI de busca de vagas
-- Construído com [Claude Code](https://claude.com/claude-code) da [Anthropic](https://anthropic.com)
+- Originalmente construído com [Claude Code](https://claude.com/claude-code) da [Anthropic](https://anthropic.com); este fork também oferece suporte ao Codex da [OpenAI](https://openai.com/codex/)
 
 ## Licença
 

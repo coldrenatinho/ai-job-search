@@ -10,7 +10,7 @@ Follow these steps **in order**.
 
 ## Step 0: Prerequisites
 
-Confirm the Gmail MCP tools (`mcp__claude_ai_Gmail__*`) are available. If not, tell the user to connect the Gmail integration (claude.ai Settings → Connectors → Gmail) and stop - do not attempt this via Bash, IMAP, or any other channel.
+Confirm that a Gmail connector or MCP tool is available in the current session. Determine this from the session's tool list; do not assume a runtime-specific tool prefix. If unavailable, tell the user to connect Gmail through the current runtime's plugin, connector, or MCP settings, start a new session if required, and retry `/gmail-sync` in Claude Code or `$job-gmail-sync` in Codex. Then stop - do not attempt access through Bash, IMAP, or another channel.
 
 ---
 
